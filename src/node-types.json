@@ -210,7 +210,6 @@
   {
     "type": "fragment",
     "named": true,
-    "root": true,
     "fields": {},
     "children": {
       "multiple": true,
@@ -427,11 +426,6 @@
     }
   },
   {
-    "type": "special_attribute_name",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "start_component",
     "named": true,
     "fields": {},
@@ -549,6 +543,10 @@
           "named": true
         },
         {
+          "type": "raw_text",
+          "named": true
+        },
+        {
           "type": "self_closing_tag",
           "named": true
         },
@@ -601,26 +599,6 @@
   },
   {
     "type": "/>",
-    "named": false
-  },
-  {
-    "type": ":for",
-    "named": false
-  },
-  {
-    "type": ":if",
-    "named": false
-  },
-  {
-    "type": ":key",
-    "named": false
-  },
-  {
-    "type": ":let",
-    "named": false
-  },
-  {
-    "type": ":stream",
     "named": false
   },
   {
@@ -728,6 +706,10 @@
     "named": true
   },
   {
+    "type": "raw_text",
+    "named": true
+  },
+  {
     "type": "rescue",
     "named": false
   },
@@ -737,6 +719,10 @@
   },
   {
     "type": "slot_name",
+    "named": true
+  },
+  {
+    "type": "special_attribute_name",
     "named": true
   },
   {

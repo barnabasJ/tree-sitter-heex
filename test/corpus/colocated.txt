@@ -1,0 +1,39 @@
+================================================================================
+Script tag body is raw_text (braces and < are not HEEx)
+================================================================================
+
+<script :type={MyHook} name=".x">let a = {b: 1 < 2}</script>
+
+--------------------------------------------------------------------------------
+
+(fragment
+  (tag
+    (start_tag
+      (tag_name)
+      (special_attribute
+        (special_attribute_name)
+        (expression
+          (expression_value)))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (raw_text)
+    (end_tag
+      (tag_name))))
+
+================================================================================
+Style tag body is raw_text
+================================================================================
+
+<style>.box { color: red }</style>
+
+--------------------------------------------------------------------------------
+
+(fragment
+  (tag
+    (start_tag
+      (tag_name))
+    (raw_text)
+    (end_tag
+      (tag_name))))

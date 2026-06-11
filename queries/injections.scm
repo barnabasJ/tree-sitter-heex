@@ -28,18 +28,6 @@
   (#set! injection.language "elixir")
   (#set! injection.include-children))
 
-; Syntax highlight for style tags
-((tag
-  (start_tag
-    (tag_name) @tag_name
-    (#eq? @tag_name "style"))
-  (text)
-  (end_tag)) @injection.content
-  (#offset! @injection.content 1 0 0 -9)
-  (#set! injection.language "css")
-  (#set! injection.include-children)
-  (#set! injection.combined))
-
 ; Sytanx highlight for style attributes
 (attribute
   (attribute_name) @_attribute_name
@@ -48,18 +36,6 @@
   (#eq? @_attribute_name "style")
   (#set! injection.language "css"))
 
-; Syntax highlight for script tags
-((tag
-  (start_tag
-    (tag_name) @tag_name
-    (#eq? @tag_name "script"))
-  (text)
-  (end_tag)) @injection.content
-  (#offset! @injection.content 1 0 0 -9)
-  (#set! injection.language "javascript")
-  (#set! injection.include-children)
-  (#set! injection.combined))
-
 ; Syntax highlight for onEVENT attributes
 (attribute
   (attribute_name) @_attribute_name
@@ -67,3 +43,16 @@
     (attribute_value) @injection.content)
   (#match? @_attribute_name "^on[a-z]+$")
   (#set! injection.language "javascript"))
+
+; Colocated <script>/<style> bodies (raw_text) get their language injected.
+((tag
+   (start_tag (tag_name) @_tag)
+   (raw_text) @injection.content)
+ (#eq? @_tag "script")
+ (#set! injection.language "javascript"))
+
+((tag
+   (start_tag (tag_name) @_tag)
+   (raw_text) @injection.content)
+ (#eq? @_tag "style")
+ (#set! injection.language "css"))
